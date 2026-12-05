@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>CivicLens Pune</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+    <link rel="stylesheet" href="/static/styles.css">
+</head>
+
+<body>
+    <header>
+        <div class="bar"><strong><span class="brandmark" aria-hidden="true">◎</span> CivicLens
+                <em>Pune</em></strong><span lang="mr">नागरी तक्रार</span></div>
+    </header>
+    <main>
+        <div class="report-column">
+            <section class="card">
+                <h1>Report a civic issue</h1>
+                <form id="report" novalidate>
+                    <button class="upload" type="button" id="choose"><span aria-hidden="true"
+                            class="plus">＋</span><strong id="chooseText">Add photo or video</strong><small>Photo up to 8
+                            MB · Video up to 15 MB</small></button>
+                    <input hidden id="media" type="file" accept="image/*,video/*">
+                    <div id="preview"></div>
+                    <p id="rejection" role="alert" hidden></p>
+                    <fieldset>
+                        <legend>Optional context</legend>
+                        <p class="hint">Record up to 10 seconds in Marathi, Hindi or English.</p><button type="button"
+                            id="record">Record voice note</button> <button type="button" id="clear"
+                            hidden>Clear</button><audio id="playback" controls hidden></audio>
+                        <label for="note">Written note</label><textarea id="note" rows="2" maxlength="2000"
+                            placeholder="What should the department know?"></textarea>
+                    </fieldset>
+                    <label class="group-title" for="area">Issue location</label>
+                    <div class="location"><select required id="area">
+                            <option value="">Select a Pune area</option>
+                        </select><button id="gps" type="button">Use my GPS</button></div>
+                    <button type="button" id="save">Save draft on this device</button> <button type="button" id="discard" hidden>Delete saved draft</button><output id="saved" role="status"></output><p id="gpsState" role="status"></p>
+                    <button class="primary" id="submitReport">Analyze issue <span
+                            aria-hidden="true">→</span></button><output id="status" role="status"></output>
+                </form>
+            </section>
+            <section hidden id="result" class="card" tabindex="-1">
+                <p class="eyebrow">Complaint draft</p>
+                <h2 id="heading"></h2>
+                <p><b id="severity"></b> <span id="code"></span></p>
+                <p id="details"></p>
+                <div id="evidenceSummary" hidden></div><p id="reason"></p>
+                                <div id="review">
+                  <label for="editMr">Review Marathi complaint</label><textarea id="editMr" lang="mr" rows="4" maxlength="16000"></textarea>
+                  <label for="editEn">Review English complaint</label><textarea id="editEn" rows="4" maxlength="16000"></textarea>
+                  <label for="place">Issue locality</label><input id="place" maxlength="150">
+                  <p>Tap the review map or edit the coordinates to place the hazard. Check both complaint texts after moving the pin.</p>
+                  <div id="reviewMap" aria-label="Adjust issue location"></div>
+                  <div class="location"><label>Latitude <input id="lat" type="number" step="any" min="-90" max="90"></label><label>Longitude <input id="lng" type="number" step="any" min="-180" max="180"></label></div>
+                  <p id="ward" role="status"></p><div id="matches"></div>
+                  <div id="originalEditor"></div><button id="publish" class="primary">Publish to Civic Pulse</button><output id="publishState" role="status"></output>
+                </div>
+                <div id="published" hidden><div class="languages" aria-label="Complaint language"><button id="mr" lang="mr"
+                        aria-pressed="true">मराठी</button><button id="en" aria-pressed="false">English</button></div>
+                <pre id="ticket"></pre>
+                <div class="actions"><button id="copy">Copy complaint</button><a id="share" target="_blank"
+                        rel="noopener">Share to WhatsApp</a><a hidden id="pmcChat" target="_blank" rel="noopener">Open PMC WhatsApp chatbot</a><button onclick="window.print()">Print / Save PDF</button>
+                </div><output id="copyState" role="status"></output></div>
+            </section>
+        </div>
+        <section class="card pulse">
+            <h2>Pune Civic Pulse</h2>
+            <dl>
+                <div>
+                    <dt>Total reports</dt>
+                    <dd id="total">—</dd>
+                </div>
+                <div>
+                    <dt>Critical alerts</dt>
+                    <dd class="Critical" id="critical">—</dd>
+                </div>
+                <div>
+                    <dt>Active departments</dt>
+                    <dd id="departments">—</dd>
+                </div>
+            </dl>
+            <div id="map" aria-label="Pune civic reports map"></div>
+                        <section id="history" hidden tabindex="-1">
+                <h3 id="spot"></h3><div id="comparison"></div>
+                <label for="condition">Resident observation</label>
+                <select id="condition"><option>Still present</option><option>Partly fixed</option><option>Looks fixed</option></select>
+                <label for="afterFile">Follow-up photo</label><input id="afterFile" type="file" accept="image/*">
+                <div id="afterEditor"></div><button id="postObservation">Publish resident observation</button>
+                <output id="observationStatus" role="status"></output>
+            </section>
+            <p id="mapState" role="status"></p>
+            <div class="legend" aria-label="Map severity legend"><span class="Critical">● Critical</span><span
+                    class="Medium">● Medium</span><span class="Low">● Low</span></div>
+        </section>
+    </main>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="/static/photos.js"></script><script src="/static/app.js"></script><script src="/static/review.js"></script>
+</body>
+
+</html>
+
+
+

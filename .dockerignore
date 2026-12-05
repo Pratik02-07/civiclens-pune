@@ -1,0 +1,7 @@
+**
+!app/
+!app/*.py
+!static/
+!static/*
+!requirements.txt
+!app/wards.geojson
